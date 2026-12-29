@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Houara Prestige Immobilier • عقارات هوارة الفاخرة - أولاد تايمة</title>
+<style>
+  :root {
+    --primary: #064e3b;
+    --primary-mid: #047857;
+    --gold: #d97706;
+    --gold-light: #fef3c7;
+    --bg: #f8fafc;
+    --surface: #ffffff;
+    --text: #0f172a;
+    --muted: #475569;
+    --border: #e2e8f0;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; }
+  body { background: var(--bg); color: var(--text); line-height: 1.6; }
+  
+  /* Topbar */
+  .topbar { background: #022c22; color: #a7f3d0; padding: 8px 16px; font-size: 0.82rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+  .topbar-inner { max-width: 1180px; margin: auto; width: 100%; display: flex; justify-content: space-between; align-items: center; }
+
+  /* Header */
+  header { background: rgba(255,255,255,0.96); backdrop-filter: blur(8px); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 50; }
+  .nav { max-width: 1180px; margin: auto; padding: 14px 16px; display: flex; justify-content: space-between; align-items: center; }
+  .brand { display: flex; align-items: center; gap: 10px; }
+  .brand-icon { width: 40px; height: 40px; background: linear-gradient(135deg, var(--primary), var(--primary-mid)); border-radius: 10px; display: flex; align-items: center; justify-content: center; color: #fff; font-weight: 900; font-size: 1.2rem; }
+  .brand-text h2 { font-size: 1.15rem; font-weight: 800; color: var(--primary); line-height: 1.2; }
+  .brand-text span { font-size: 0.75rem; color: var(--muted); display: block; }
+  .nav-actions { display: flex; gap: 8px; align-items: center; }
+  .pill-btn { background: #ecfdf5; color: var(--primary); border: 1px solid #a7f3d0; padding: 7px 14px; border-radius: 20px; font-weight: 700; font-size: 0.85rem; cursor: pointer; transition: 0.2s; }
+  .pill-btn:hover { background: var(--primary); color: #fff; }
+
+  /* Hero */
+  .hero { max-width: 1180px; margin: 20px auto; padding: 0 16px; }
+  .hero-box { background: linear-gradient(135deg, #022c22 0%, #064e3b 55%, #0f172a 100%); color: #fff; border-radius: 20px; padding: 40px 28px; position: relative; overflow: hidden; box-shadow: 0 12px 30px rgba(6,78,59,0.2); }
+  .hero-badge { display: inline-flex; align-items: center; gap: 6px; background: rgba(217,119,6,0.2); border: 1px solid rgba(251,191,36,0.4); color: #fcd34d; padding: 5px 14px; border-radius: 30px; font-size: 0.82rem; font-weight: 700; margin-bottom: 16px; }
+  .hero h1 { font-size: 2rem; font-weight: 900; line-height: 1.25; margin-bottom: 14px; max-width: 720px; }
+  .hero p { color: #d1fae5; font-size: 1.02rem; max-width: 640px; margin-bottom: 24px; }
+  .hero-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 14px; background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.12); border-radius: 14px; padding: 16px; margin-top: 24px; }
+  .stat strong { display: block; font-size: 1.35rem; color: #fbbf24; font-weight: 900; }
+  .stat span { font-size: 0.8rem; color: #e2e8f0; }
+
+  /* Filters */
+  .section { max-width: 1180px; margin: 36px auto; padding: 0 16px; }
+  .section-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 20px; }
+  .section-head h2 { font-size: 1.45rem; font-weight: 800; color: var(--text); }
+  .filters { display: flex; gap: 8px; flex-wrap: wrap; }
+  .filter-btn { background: var(--surface); border: 1px solid var(--border); color: var(--muted); padding: 8px 16px; border-radius: 10px; font-weight: 700; font-size: 0.88rem; cursor: pointer; transition: 0.2s; }
+  .filter-btn.active, .filter-btn:hover { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+  /* Property Cards */
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 20px; }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; box-shadow: 0 4px 12px rgba(15,23,42,0.04); transition: transform 0.2s; display: flex; flex-direction: column; justify-content: space-between; }
+  .card:hover { transform: translateY(-4px); box-shadow: 0 12px 24px rgba(15,23,42,0.08); }
+  .card-visual { height: 165px; padding: 18px; display: flex; flex-direction: column; justify-content: space-between; color: #fff; position: relative; }
+  .vis-apt { background: linear-gradient(135deg, #047857, #064e3b); }
+  .vis-land { background: linear-gradient(135deg, #b45309, #78350f); }
+  .vis-farm { background: linear-gradient(135deg, #15803d, #14532d); }
+  .vis-villa { background: linear-gradient(135deg, #1e293b, #0f172a); }
+  .card-badges { display: flex; justify-content: space-between; align-items: center; }
+  .badge-type { background: rgba(0,0,0,0.45); backdrop-filter: blur(4px); padding: 4px 12px; border-radius: 20px; font-size: 0.78rem; font-weight: 700; }
+  .badge-titre { background: #fbbf24; color: #0f172a; padding: 4px 10px; border-radius: 6px; font-size: 0.75rem; font-weight: 800; }
+  .card-ref { font-size: 0.78rem; opacity: 0.85; font-family: monospace; }
+  .card-body { padding: 20px; }
+  .card-title { font-size: 1.15rem; font-weight: 800; margin-bottom: 6px; color: var(--text); }
+  .card-loc { font-size: 0.85rem; color: var(--primary-mid); font-weight: 700; margin-bottom: 12px; }
+  .specs { display: flex; gap: 12px; flex-wrap: wrap; background: #f1f5f9; padding: 10px 12px; border-radius: 10px; font-size: 0.82rem; font-weight: 600; color: var(--muted); margin-bottom: 14px; }
+  .card-footer { padding: 0 20px 20px; }
+  .price-row { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 12px; border-top: 1px solid var(--border); padding-top: 12px; }
+  .price { font-size: 1.35rem; font-weight: 900; color: var(--primary); }
+  .price-sub { font-size: 0.8rem; color: var(--muted); }
+  .btn-wa { width: 100%; background: #16a34a; color: #fff; border: none; padding: 12px; border-radius: 10px; font-weight: 800; font-size: 0.95rem; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; transition: 0.2s; }
+  .btn-wa:hover { background: #15803d; }
+
+  /* Interactive Simulator & Lead Capture */
+  .sim-panel { background: var(--surface); border: 2px solid var(--primary); border-radius: 20px; padding: 28px; margin-top: 40px; box-shadow: 0 8px 25px rgba(6,78,59,0.08); }
+  .sim-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-top: 18px; }
+  .field label { display: block; font-size: 0.85rem; font-weight: 700; margin-bottom: 6px; color: var(--text); }
+  .field input, .field select { width: 100%; padding: 12px; border: 1px solid #cbd5e1; border-radius: 10px; font-size: 0.95rem; background: #f8fafc; }
+  .calc-result { background: #ecfdf5; border: 1px solid #6ee7b7; border-radius: 12px; padding: 16px; margin-top: 18px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+
+  /* Floating WA & QR Modal */
+  .float-wa { position: fixed; bottom: 20px; left: 20px; background: #16a34a; color: #fff; padding: 12px 20px; border-radius: 50px; font-weight: 800; text-decoration: none; box-shadow: 0 8px 20px rgba(22,163,74,0.35); z-index: 80; display: flex; align-items: center; gap: 8px; }
+  .qr-modal { display: none; position: fixed; inset: 0; background: rgba(2,44,34,0.88); z-index: 100; align-items: center; justify-content: center; padding: 16px; }
+  .qr-card { background: #fff; padding: 28px; border-radius: 20px; text-align: center; max-width: 360px; width: 100%; }
+  .qr-card img { width: 200px; height: 200px; margin: 16px auto; display: block; border: 1px solid var(--border); padding: 8px; border-radius: 12px; }
+
+  footer { background: #022c22; color: #d1fae5; padding: 36px 16px 24px; margin-top: 56px; }
+  .footer-inner { max-width: 1180px; margin: auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px; padding-bottom: 24px; border-bottom: 1px solid rgba(255,255,255,0.12); }
+  .footer-bottom { max-width: 1180px; margin: 18px auto 0; text-align: center; font-size: 0.85rem; color: #a7f3d0; }
+  .footer-bottom a { color: #fbbf24; text-decoration: none; font-weight: 700; }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-inner">
+    <span data-ar="📍 الوكالة العقارية المعتمدة • شارع محمد الخامس، أولاد تايمة (هوارة)" data-fr="📍 Agence Immobilière Agréée • Avenue Mohammed V, Oulad Teima">📍 الوكالة العقارية المعتمدة • شارع محمد الخامس، أولاد تايمة (هوارة)</span>
+    <span data-ar="✓ عقارات محفظة 100% • مواكبة التوثيق والتمويل البنكي" data-fr="✓ Biens Titrés 100% • Accompagnement Notarial & Bancaire">✓ عقارات محفظة 100% • مواكبة التوثيق والتمويل البنكي</span>
+  </div>
+</div>
+
+<header>
+  <div class="nav">
+    <div class="brand">
+      <div class="brand-icon">HP</div>
+      <div class="brand-text">
+        <h2 data-ar="عقارات هوارة بريستيج" data-fr="Houara Prestige Immo">عقارات هوارة بريستيج</h2>
+        <span data-ar="بيع • شراء • استثمار فلاحي • أولاد تايمة" data-fr="Vente • Achat • Investissement Agricole • Oulad Teima">بيع • شراء • استثمار فلاحي • أولاد تايمة</span>
+      </div>
+    </div>
+    <div class="nav-actions">
+      <button class="pill-btn" onclick="toggleLang()" id="langBtn">Français</button>
+      <button class="pill-btn" onclick="openQR()">QR</button>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-box">
+    <div class="hero-badge" data-ar="★ المنصة العقارية الأولى في هوارة والنواحي" data-fr="★ La Plateforme Immobilière N°1 à Oulad Teima">★ المنصة العقارية الأولى في هوارة والنواحي</div>
+    <h1 data-ar="استثمر في عقارك بأمان: شقق، بقع تجارية، وضيعات فلاحية محفظة في أولاد تايمة" data-fr="Investissez en toute sécurité : Appartements, Terrains & Fermes Titrées à Oulad Teima">استثمر في عقارك بأمان: شقق، بقع تجارية، وضيعات فلاحية محفظة في أولاد تايمة</h1>
+    <p data-ar="نضع بين يديكم نخبة العروض العقارية المباشرة من الملاك بدون وسطاء إضافيين، مع دراسة قانونية كاملة للرسوم العقارية وزيارات ميدانية مجانية." data-fr="Découvrez une sélection exclusive de biens directs propriétaires sans intermédiaires, avec vérification juridique complète et visites gratuites.">نضع بين يديكم نخبة العروض العقارية المباشرة من الملاك بدون وسطاء إضافيين، مع دراسة قانونية كاملة للرسوم العقارية وزيارات ميدانية مجانية.</p>
+    <div style="display:flex; gap:12px; flex-wrap:wrap;">
+      <a href="#catalog" style="background:#fbbf24; color:#022c22; padding:13px 24px; border-radius:12px; font-weight:800; text-decoration:none;" data-ar="تصفح العروض المتوفرة" data-fr="Explorer le Catalogue">تصفح العروض المتوفرة</a>
+      <a href="#simulator" style="background:rgba(255,255,255,0.14); color:#fff; border:1px solid rgba(255,255,255,0.3); padding:13px 24px; border-radius:12px; font-weight:700; text-decoration:none;" data-ar="حاسبة التمويل والبحث الخاص" data-fr="Simulateur & Recherche Sur Mesure">حاسبة التمويل والبحث الخاص</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><strong>+140</strong><span data-ar="عقار محفظ تم بيعه بنجاح" data-fr="Biens titrés vendus">عقار محفظ تم بيعه بنجاح</span></div>
+      <div class="stat"><strong>100%</strong><span data-ar="وثائق قانونية مدققة" data-fr="Sécurité juridique">وثائق قانونية مدققة</span></div>
+      <div class="stat"><strong>0 DH</strong><span data-ar="رسوم الزيارة والاستشارة" data-fr="Frais de visite">رسوم الزيارة والاستشارة</span></div>
+      <div class="stat"><strong>24h</strong><span data-ar="تقييم مجاني لعقارك" data-fr="Estimation gratuite">تقييم مجاني لعقارك</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="catalog">
+  <div class="section-head">
+    <h2 data-ar="العروض العقارية الحصرية (مباشرة)" data-fr="Nos Exclusivités Immobilières">العروض العقارية الحصرية (مباشرة)</h2>
+    <div class="filters">
+      <button class="filter-btn active" onclick="filterProps('all', this)" data-ar="الكل (4)" data-fr="Tous (4)">الكل (4)</button>
+      <button class="filter-btn" onclick="filterProps('apt', this)" data-ar="شقق سكنية" data-fr="Appartements">شقق سكنية</button>
+      <button class="filter-btn" onclick="filterProps('land', this)" data-ar="بقع أرضية" data-fr="Terrains">بقع أرضية</button>
+      <button class="filter-btn" onclick="filterProps('farm', this)" data-ar="ضيعات فلاحية" data-fr="Fermes Agricoles">ضيعات فلاحية</button>
+    </div>
+  </div>
+
+  <div class="grid" id="propGrid">
+    <!-- Card 1 -->
+    <div class="card" data-cat="apt">
+      <div>
+        <div class="card-visual vis-apt">
+          <div class="card-badges">
+            <span class="badge-type" data-ar="شقة سكنية فاخرة" data-fr="Appartement Haut Standing">شقة سكنية فاخرة</span>
+            <span class="badge-titre" data-ar="رسم عقاري جاهز" data-fr="Titre Foncier">رسم عقاري جاهز</span>
+          </div>
+          <div class="card-ref">REF: OT-APT-104</div>
+        </div>
+        <div class="card-body">
+          <h3 class="card-title" data-ar="شقة 98 متر مربع بتشطيبات عصرية" data-fr="Appartement 98 m² Finition Moderne">شقة 98 متر مربع بتشطيبات عصرية</h3>
+          <div class="card-loc" data-ar="📍 حي الشنينات، قرب شارع محمد الخامس — أولاد تايمة" data-fr="📍 Quartier Chninat, près Av. Mohammed V — Oulad Teima">📍 حي الشنينات، قرب شارع محمد الخامس — أولاد تايمة</div>
+          <div class="specs">
+            <span data-ar="📐 98 م²" data-fr="📐 98 m²">📐 98 م²</span>
+            <span data-ar="🛏️ 3 غرف + صالون" data-fr="🛏️ 3 Chambres + Salon">🛏️ 3 غرف + صالون</span>
+            <span data-ar="🚿 2 حمامات" data-fr="🚿 2 SDB">🚿 2 حمامات</span>
+            <span data-ar="☀️ واجهتان" data-fr="☀️ 2 Façades">☀️ واجهتان</span>
+          </div>
+        </div>
+      </div>
+      <div class="card-footer">
+        <div class="price-row">
+          <span class="price">430,000 DH</span>
+          <span class="price-sub" data-ar="قابل للتفاوض البسيط" data-fr="Légèrement négociable">قابل للتفاوض البسيط</span>
+        </div>
+        <button class="btn-wa" onclick="inquire('REF: OT-APT-104 - شقة 98م حي الشنينات - 430,000 DH')" data-ar="حجز زيارة مجانية عبر واتساب" data-fr="Planifier une Visite WhatsApp">حجز زيارة مجانية عبر واتساب</button>
+      </div>
+    </div>
+
+    <!-- Card 2 -->
+    <div class="card" data-cat="land">
+      <div>
+        <div class="card-visual vis-land">
+          <div class="card-badges">
+            <span class="badge-type" data-ar="بقعة تجارية R+2" data-fr="Terrain Commercial R+2">بقعة تجارية R+2</span>
+            <span class="badge-titre" data-ar="محفظة 100%" data-fr="100% Titré">محفظة 100%</span>
+          </div>
+          <div class="card-ref">REF: OT-LND-208</div>
+        </div>
+        <div class="card-body">
+          <h3 class="card-title" data-ar="بقعة أرضية شوكة (2 واجهات) 125 متر" data-fr="Terrain Angle (2 Façades) 125 m²">بقعة أرضية شوكة (2 واجهات) 125 متر</h3>
+          <div class="card-loc" data-ar="📍 تجزئة حديثة قرب الطريق الوطنية N10 — أولاد تايمة" data-fr="📍 Lotissement moderne près RN10 — Oulad Teima">📍 تجزئة حديثة قرب الطريق الوطنية N10 — أولاد تايمة</div>
+          <div class="specs">
+            <span data-ar="📐 125 م²" data-fr="📐 125 m²">📐 125 م²</span>
+            <span data-ar="🏗️ رخصة تجاري + طابقين" data-fr="🏗️ Commerce + 2 Étages">🏗️ رخصة تجاري + طابقين</span>
+            <span data-ar="🛣️ شارع 15 متر" data-fr="🛣️ Avenue 15m">🛣️ شارع 15 متر</span>
+          </div>
+        </div>
+      </div>
+      <div class="card-footer">
+        <div class="price-row">
+          <span class="price">385,000 DH</span>
+          <span class="price-sub" data-ar="3,080 درهم / م²" data-fr="3 080 DH / m²">3,080 درهم / م²</span>
+        </div>
+        <button class="btn-wa" onclick="inquire('REF: OT-LND-208 - بقعة شوكة 125م قرب N10 - 385,000 DH')" data-ar="طلب التصميم والموقع عبر واتساب" data-fr="Demander Plan & Localisation">طلب التصميم والموقع عبر واتساب</button>
+      </div>
+    </div>
+
+    <!-- Card 3 -->
+    <div class="card" data-cat="farm">
+      <div>
+        <div class="card-visual vis-farm">
+          <div class="card-badges">
+            <span class="badge-type" data-ar="ضيعة فلاحية مجهزة" data-fr="Ferme Agricole Équipée">ضيعة فلاحية مجهزة</span>
+            <span class="badge-titre" data-ar="رسم عقاري" data-fr="Titre Foncier">رسم عقاري</span>
+          </div>
+          <div class="card-ref">REF: OT-FRM-312</div>
+        </div>
+        <div class="card-body">
+          <h3 class="card-title" data-ar="ضيعة 2.5 هكتار حوامض وبئر بالطاقة الشمسية" data-fr="Ferme 2,5 Hectares Agrumes & Solaire">ضيعة 2.5 هكتار حوامض وبئر بالطاقة الشمسية</h3>
+          <div class="card-loc" data-ar="📍 الكفيفات / ضواحي أولاد تايمة (طريق معبدة)" data-fr="📍 Lkfifat / Environs Oulad Teima (Accès goudronné)">📍 الكفيفات / ضواحي أولاد تايمة (طريق معبدة)</div>
+          <div class="specs">
+            <span data-ar="🌳 2.5 هكتار" data-fr="🌳 2,5 Ha">🌳 2.5 هكتار</span>
+            <span data-ar="💧 بئر + صهريج + سقي" data-fr="💧 Puits + Bassin + Goutte">💧 بئر + صهريج + سقي</span>
+            <span data-ar="🏡 سكن + مستودع" data-fr="🏡 Logement + Dépôt">🏡 سكن + مستودع</span>
+          </div>
+        </div>
+      </div>
+      <div class="card-footer">
+        <div class="price-row">
+          <span class="price">1,350,000 DH</span>
+          <span class="price-sub" data-ar="مردودية سنوية ممتازة" data-fr="Haute rentabilité">مردودية سنوية ممتازة</span>
+        </div>
+        <button class="btn-wa" onclick="inquire('REF: OT-FRM-312 - ضيعة فلاحية 2.5 هكتار - 1,350,000 DH')" data-ar="طلب الملف التقني عبر واتساب" data-fr="Recevoir le Dossier Technique">طلب الملف التقني عبر واتساب</button>
+      </div>
+    </div>
+
+    <!-- Card 4 -->
+    <div class="card" data-cat="apt">
+      <div>
+        <div class="card-visual vis-villa">
+          <div class="card-badges">
+            <span class="badge-type" data-ar="منزل مستقل R+2" data-fr="Maison Indépendante R+2">منزل مستقل R+2</span>
+            <span class="badge-titre" data-ar="محفظ" data-fr="Titré">محفظ</span>
+          </div>
+          <div class="card-ref">REF: OT-HSE-401</div>
+        </div>
+        <div class="card-body">
+          <h3 class="card-title" data-ar="منزل عائلي 110 متر + كراج تجاري" data-fr="Maison Familiale 110 m² + Garage">منزل عائلي 110 متر + كراج تجاري</h3>
+          <div class="card-loc" data-ar="📍 حي الرطيم / قرب السوق — أولاد تايمة" data-fr="📍 Quartier Rtim / Près Souk — Oulad Teima">📍 حي الرطيم / قرب السوق — أولاد تايمة</div>
+          <div class="specs">
+            <span data-ar="📐 110 م²" data-fr="📐 110 m²">📐 110 م²</span>
+            <span data-ar="🏠 شقتين + كراج" data-fr="🏠 2 Appartements + Garage">🏠 شقتين + كراج</span>
+            <span data-ar="☀️ سطح مجهز" data-fr="☀️ Terrasse aménagée">☀️ سطح مجهز</span>
+          </div>
+        </div>
+      </div>
+      <div class="card-footer">
+        <div class="price-row">
+          <span class="price">790,000 DH</span>
+          <span class="price-sub" data-ar="فرصة للسكن والاستثمار" data-fr="Idéal habitation & revenu">فرصة للسكن والاستثمار</span>
+        </div>
+        <button class="btn-wa" onclick="inquire('REF: OT-HSE-401 - منزل 110م حي الرطيم - 790,000 DH')" data-ar="حجز زيارة مجانية عبر واتساب" data-fr="Planifier une Visite WhatsApp">حجز زيارة مجانية عبر واتساب</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Interactive Financial & Custom Search Simulator -->
+  <div class="sim-panel" id="simulator">
+    <h2 style="color:var(--primary); font-size:1.35rem;" data-ar="🧮 حاسبة التمويل العقاري وطلب بحث خاص" data-fr="🧮 Simulateur de Financement & Recherche Sur Mesure">🧮 حاسبة التمويل العقاري وطلب بحث خاص</h2>
+    <p style="color:var(--muted); font-size:0.9rem; margin-top:4px;" data-ar="احسب القسط الشهري التقريبي أو أرسل مواصفات العقار الذي تبحث عنه لنجده لك في 24 ساعة." data-fr="Estimez votre mensualité ou envoyez vos critères pour recevoir nos offres sous 24h.">احسب القسط الشهري التقريبي أو أرسل مواصفات العقار الذي تبحث عنه لنجده لك في 24 ساعة.</p>
+    <div class="sim-grid">
+      <div class="field">
+        <label data-ar="ثمن العقار (بالدرهم)" data-fr="Prix du bien (DH)">ثمن العقار (بالدرهم)</label>
+        <input type="number" id="simPrice" value="400000" oninput="calcLoan()">
+      </div>
+      <div class="field">
+        <label data-ar="التسبيق الأولي (بالدرهم)" data-fr="Apport initial (DH)">التسبيق الأولي (بالدرهم)</label>
+        <input type="number" id="simDown" value="100000" oninput="calcLoan()">
+      </div>
+      <div class="field">
+        <label data-ar="مدة التمويل (بالسنوات)" data-fr="Durée (Années)">مدة التمويل (بالسنوات)</label>
+        <select id="simYears" onchange="calcLoan()">
+          <option value="10">10 سنوات / Ans</option>
+          <option value="15" selected>15 سنة / Ans</option>
+          <option value="20">20 سنة / Ans</option>
+          <option value="25">25 سنة / Ans</option>
+        </select>
+      </div>
+      <div class="field">
+        <label data-ar="نوع العقار المطلوب" data-fr="Type recherché">نوع العقار المطلوب</label>
+        <select id="simType">
+          <option value="شقة سكنية / Appartement">شقة سكنية / Appartement</option>
+          <option value="بقعة أرضية / Terrain">بقعة أرضية / Terrain</option>
+          <option value="منزل أو فيلا / Maison">منزل أو فيلا / Maison</option>
+          <option value="ضيعة فلاحية / Ferme">ضيعة فلاحية / Ferme</option>
+        </select>
+      </div>
+    </div>
+    <div class="calc-result">
+      <div>
+        <span style="font-size:0.85rem; color:var(--primary); font-weight:700;" data-ar="القسط الشهري التقديري (نسبة 4.8%):" data-fr="Mensualité estimée (Taux 4,8%) :">القسط الشهري التقديري (نسبة 4.8%):</span>
+        <strong id="monthlyOut" style="display:block; font-size:1.5rem; color:#022c22;">2,341 DH / شهر</strong>
+      </div>
+      <button onclick="sendCustomSearch()" style="background:var(--primary); color:#fff; border:none; padding:13px 22px; border-radius:10px; font-weight:800; cursor:pointer;" data-ar="أرسل هذا البحث للمستشار عبر واتساب" data-fr="Envoyer ma Recherche WhatsApp">أرسل هذا البحث للمستشار عبر واتساب</button>
+    </div>
+  </div>
+</section>
+
+<a href="https://wa.me/212600044893?text=السلام عليكم وكالة عقارات هوارة، أريد استشارة عقارية" target="_blank" class="float-wa" data-ar="💬 واتساب الوكالة" data-fr="💬 WhatsApp Agence">💬 واتساب الوكالة</a>
+
+<div class="qr-modal" id="qrModal" onclick="closeQR()">
+  <div class="qr-card" onclick="event.stopPropagation()">
+    <h3 style="color:var(--primary);">عقارات هوارة بريستيج</h3>
+    <p style="font-size:0.85rem; color:var(--muted);">امسح الكود لتصفح جميع العروض العقارية</p>
+    <img id="qrImg" alt="QR Code">
+    <p style="font-size:0.8rem; font-weight:800; color:#0f172a;">TiqaPro Digital • المعقول ديجيتال</p>
+    <button onclick="closeQR()" style="margin-top:12px; padding:9px 22px; background:var(--primary); color:#fff; border:none; border-radius:8px; font-weight:700;">إغلاق</button>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-inner">
+    <div>
+      <h3 style="color:#fff; margin-bottom:8px;">عقارات هوارة بريستيج • Houara Prestige</h3>
+      <p style="font-size:0.85rem;">مواكبة عقارية شاملة في أولاد تايمة، تارودانت، وأكادير. بيع، شراء، تقييم عقاري، واستثمار فلاحي.</p>
+    </div>
+    <div>
+      <h4 style="color:#fbbf24; margin-bottom:8px;">المقر الرئيسي</h4>
+      <p style="font-size:0.85rem;">شارع محمد الخامس، قرب مدارة وسط المدينة، أولاد تايمة</p>
+      <p style="margin-top:8px;"><a href="https://maps.google.com/?q=Oulad+Teima" target="_blank" style="color:#34d399; font-weight:700;">📍 فتح الموقع عبر GPS</a></p>
+    </div>
+  </div>
+  <div class="footer-bottom" style="direction:ltr;">
+    TiqaPro Digital • المعقول ديجيتال | <a href="https://tiqapro.com">tiqapro.com</a> | +212 600 044 893
+  </div>
+</footer>
+
+<script>
+let lang = 'ar';
+function toggleLang() {
+  lang = lang === 'ar' ? 'fr' : 'ar';
+  document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+  document.getElementById('langBtn').textContent = lang === 'ar' ? 'Français' : 'العربية';
+  document.querySelectorAll('[data-ar]').forEach(el => { el.textContent = el.getAttribute('data-' + lang); });
+  calcLoan();
+}
+function filterProps(cat, btn) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('#propGrid .card').forEach(c => {
+    c.style.display = (cat === 'all' || c.getAttribute('data-cat') === cat) ? 'flex' : 'none';
+  });
+}
+function inquire(ref) {
+  const msg = `السلام عليكم وكالة عقارات هوارة، أنا مهتم بهذا العرض:%0A${ref}%0Aالمرجو تزويدي بمزيد من التفاصيل وموعد للزيارة.`;
+  window.open(`https://wa.me/212600044893?text=${msg}`, '_blank');
+}
+function calcLoan() {
+  const p = parseFloat(document.getElementById('simPrice').value) || 0;
+  const d = parseFloat(document.getElementById('simDown').value) || 0;
+  const y = parseInt(document.getElementById('simYears').value) || 15;
+  const loan = Math.max(0, p - d);
+  const r = 0.048 / 12;
+  const n = y * 12;
+  const m = loan > 0 ? (loan * r) / (1 - Math.pow(1 + r, -n)) : 0;
+  const suffix = lang === 'ar' ? ' DH / شهر' : ' DH / mois';
+  document.getElementById('monthlyOut').textContent = Math.round(m).toLocaleString() + suffix;
+}
+function sendCustomSearch() {
+  const p = document.getElementById('simPrice').value;
+  const d = document.getElementById('simDown').value;
+  const t = document.getElementById('simType').value;
+  const msg = `السلام عليكم، أبحث عن عقار بالمواصفات التالية:%0A- النوع: ${t}%0A- الميزانية: ${p} DH%0A- التسبيق المتوفر: ${d} DH`;
+  window.open(`https://wa.me/212600044893?text=${msg}`, '_blank');
+}
+function openQR() {
+  document.getElementById('qrImg').src = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(window.location.href)}`;
+  document.getElementById('qrModal').style.display = 'flex';
+}
+function closeQR() { document.getElementById('qrModal').style.display = 'none'; }
+if (window.location.search.includes('card=1')) { window.onload = openQR; }
+calcLoan();
+</script>
+</body>
+</html>
